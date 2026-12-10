@@ -1,0 +1,13 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "stratyfy",
+  "description": "Stratyfy's plugins for Claude.",
+  "owner": { "name": "Stratyfy", "url": "https://stratyfy.com" },
+  "plugins": [
+    {
+      "name": "stratyfy-pre",
+      "source": "./stratyfy-pre",
+      "description": "Predict which accounts will cancel, which trials will convert or which leads will buy, with rules in plain words."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pre": {
+      "type": "http",
+      "url": "https://api.stratyfy.ai/mcp"
+    }
+  }
+}
