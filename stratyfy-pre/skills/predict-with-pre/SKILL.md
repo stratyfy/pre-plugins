@@ -80,7 +80,7 @@ inputs, the rules and the way the model is checked all follow from them, and a w
 
 In the same message, ask what they have, unless their words say it already: past cases with known outcomes, or a
 score the team runs today. Count the cases of the rarer outcome, not only the rows. Under about 50 of them, or under
-about 500 cases in all, the team states the rules, and the outcomes there are calibrate and test them; with about 50
+about 500 cases in all, the team states the rules, and the outcomes there are test them; with about 50
 to 500 of them, mine a model with few rules; with more, mine freely. These are rules of thumb.
 
 A user wants advice, not an interview: you draft, the user steers. Offer your best guess for each in one message. If
