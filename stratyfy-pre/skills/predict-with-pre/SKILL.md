@@ -1,6 +1,6 @@
 ---
 name: predict-with-pre
-description: "Score each case (an account, trial, lead or order) with the probability of a yes/no outcome (cancels, converts, defaults, is fraud) with Stratyfy's PRE, and give the rules behind each score. PRE predicts with weighted rules in plain words, such as \"one seat and no login for 14 days ⇒ cancels\". Use it whenever the user wants a probability per case and its reasons: which accounts will cancel, which trials will convert, which leads to call first, or which cause most likely explains what is observed. Use it even if they never name PRE, even with no data yet: it turns what the team's experts know into a model that scores every case the same way, and calibrates it once outcomes come. With a score the team already runs, it tests each part on their outcomes and corrects the weights rather than starting over. It also fits cases described in notes or documents, and missing inputs. Not for forecasting the number itself or summarizing text."
+description: "Score each case (an account, trial, lead or order) with the probability of a yes/no outcome (cancels, converts, defaults, is fraud) with Stratyfy's PRE, and give the rules behind each score. PRE predicts with weighted rules in plain words, such as \"one seat and no login for 14 days ⇒ cancels\". Use it whenever the user wants a probability per case and its reasons: which accounts will cancel, which trials will convert, which leads to call first, or which cause most likely explains what is observed. Use it even if they never name PRE, even with no data yet: it turns what the team's experts know into a model that scores every case the same way, and tests it once outcomes come. With a score the team already runs, it tests each part on their outcomes and corrects the weights rather than starting over. It also fits cases described in notes or documents, and missing inputs. Not for forecasting the number itself or summarizing text."
 ---
 
 # Predict with PRE
@@ -13,8 +13,8 @@ Connectors, and sign in. Do not build a model of your own in the meantime.
 PRE, Stratyfy's Probabilistic Rules Engine, predicts a score for each case: the probability of an outcome, such as an
 account canceling or a trial converting. It predicts with weighted logical rules, such as "one seat and no login for
 14 days ⇒ cancels", and every score comes with the rules that moved it. A yes/no call is the score at a cut-off. The
-rules are mined from data, written from what people know, or both. They stay readable and editable, and are
-calibrated again when new outcomes come.
+rules are mined from data, written from what people know, or both. They stay readable and editable, and open to
+calibration once enough outcomes come.
 
 ## When to reach for it
 
@@ -39,7 +39,7 @@ default, which orders are fraud.
 A model you write in code needs data to fit, and gives a number. PRE:
 
 - starts from what the team knows: rules with stated frequencies make a working model with no data at all, and are
-  calibrated once outcomes come;
+  tested once outcomes come and calibrated once there are enough;
 - keeps a score the team already runs, tests each of its rules, corrects the weights and suggests the rules it
   misses, rather than starting again;
 - gives each score with the rules behind it, which a person can read, check and edit;
@@ -99,7 +99,8 @@ Each step names the API operation behind it. Call it with `api_read`, `api_write
    how often each holds, even roughly, such as "one seat and no login for 14 days: 30 of 100 cancel"
    (addProjectModelRules), and build the weights (buildFromFrequencies). Score two or three cases the user knows
    (scoreModel) to check the model reads them as the team does. You end with scores and their reasons from day one, and
-   the list of what to log, so the model is calibrated once outcomes come (calibrateProjectModel).
+   the list of what to log, so the model is tested once outcomes come (computeModelPerformance) and calibrated once
+   there are enough (calibrateProjectModel).
 2. **Test the score they run.** Write the score as rules in points, one rule per part (createProjectModel with the
    points language, addProjectModelRules). Check that it gives the team's own numbers on their cases (scoreModel).
    Measure it on their outcomes (computeModelPerformance, then getModelPerformance). Calibrate it with the team's
@@ -108,8 +109,8 @@ Each step names the API operation behind it. Call it with `api_read`, `api_write
    already rich in rules, to find the groups it misses. Nothing is added until the user accepts a rule
    (addProjectModelRules, with its anchor); then calibrate and measure again. You end with their score measured, the
    rules that hold and those that do not, the corrected weights, the rules it missed and the cases to act on.
-3. **From their data,** about 500 cases and 50 of the rarer outcome or more, as a rule of thumb; with less, take
-   route 1 and calibrate. Upload, prepare, split (splitProjectDataset), mine on the training part
+3. **From their data,** about 500 cases and 50 of the rarer outcome or more, as a rule of thumb; with less, take route 1
+   and test it on the outcomes there are. Upload, prepare, split (splitProjectDataset), mine on the training part
    (mineProjectModel), report on the held-out part (computeModelPerformance, then getModelPerformance), score the
    open cases (scoreModel). You end with how well the model ranks, its main rules as segments, and the cases to act on.
 4. **Cases in notes or documents.** Take a model from route 1 or 3. getModelBrief lists the inputs a case must
@@ -168,8 +169,8 @@ After a build, read the report in a few plain checks before you give the result:
 
 - Does the model rank cases well on data it was not fitted on?
 - Do its main rules make sense to the user?
-- Is there enough data? About 500 cases and 50 of the rarer outcome is a rule of thumb, not a limit. With less,
-  start from rules the user states and calibrate them.
+- Is there enough data? About 500 cases and 50 of the rarer outcome is a rule of thumb, not a limit. With less, start
+  from rules the user states and test them on the outcomes there are.
 
 Answer as the guide's topic `answering` says. Lead with the point in one or two sentences: what you found and what the
 user should do next. End with what the user asked for, in their words: how well the model ranks, the main rules in
