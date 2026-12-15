@@ -149,8 +149,8 @@ The guide says when each one helps.
    turns a case id of emails or names into a token, and keeps an email's domain kind (work, free, none). Tell the
    user before they send.
    `upload_files` asks before it drops anything: show the user what would go, and send again with the columns they
-   want whole in `keep`. The link's page shows what was dropped, and keeps a column whole when the user ticks it and
-   sends the file again. Each dataset's description says what changed.
+   want whole in `keep`, or an empty list to accept. The link's page shows what was dropped, and keeps a column
+   whole when the user ticks it and sends the file again. Each dataset's description says what changed.
 4. Join and shape the stored files on the server with `prepare`: one DuckDB SQL query over the project's tables. Run
    it without `save_as` and check the preview, then again with `save_as` to keep the result.
 5. Make a file in your own code only when `prepare` cannot: notes or other free text turned into inputs, since an
