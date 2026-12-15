@@ -92,7 +92,8 @@ past work: never reuse its models or scores without asking the user.
 
 ## The route for each goal
 
-Each step names the API operation behind it. Call it with the `api` tool. The guide gives each route in full.
+Each step names the API operation behind it. Call it with `api_read`, `api_write` or `api_delete`, the tool
+`api_reference` names for it. The guide gives each route in full.
 
 1. **No data yet.** Look for a ready model (listLibrary, then loadLibraryEntry). Or write the team's rules of thumb with
    how often each holds, even roughly, such as "one seat and no login for 14 days: 30 of 100 cancel"
@@ -101,16 +102,16 @@ Each step names the API operation behind it. Call it with the `api` tool. The gu
    the list of what to log, so the model is calibrated once outcomes come (calibrateProjectModel).
 2. **Test the score they run.** Write the score as rules in points, one rule per part (createProjectModel with the
    points language, addProjectModelRules). Check that it gives the team's own numbers on their cases (scoreModel).
-   Measure it on their outcomes (getModelPerformance). Calibrate it with the team's weights as the anchors
-   (calibrateProjectModel). Ask PRE for rules beside theirs (suggestProjectModelRules): the mode correction for a
-   short score, likely far below what the data allows; discovery, the default, for a score already rich in rules, to
-   find the groups it misses. Nothing is added until the user accepts a rule (addProjectModelRules, with its anchor);
-   then calibrate and measure again. You end with their score measured, the rules that hold and those that do not,
-   the corrected weights, the rules it missed and the cases to act on.
+   Measure it on their outcomes (computeModelPerformance, then getModelPerformance). Calibrate it with the team's
+   weights as the anchors (calibrateProjectModel). Ask PRE for rules beside theirs (suggestProjectModelRules): the
+   mode correction for a short score, likely far below what the data allows; discovery, the default, for a score
+   already rich in rules, to find the groups it misses. Nothing is added until the user accepts a rule
+   (addProjectModelRules, with its anchor); then calibrate and measure again. You end with their score measured, the
+   rules that hold and those that do not, the corrected weights, the rules it missed and the cases to act on.
 3. **From their data,** about 500 cases and 50 of the rarer outcome or more, as a rule of thumb; with less, take
    route 1 and calibrate. Upload, prepare, split (splitProjectDataset), mine on the training part
-   (mineProjectModel), report on the held-out part (getModelPerformance), score the open cases (scoreModel). You
-   end with how well the model ranks, its main rules as segments, and the cases to act on.
+   (mineProjectModel), report on the held-out part (computeModelPerformance, then getModelPerformance), score the
+   open cases (scoreModel). You end with how well the model ranks, its main rules as segments, and the cases to act on.
 4. **Cases in notes or documents.** Take a model from route 1 or 3. getModelBrief lists the inputs a case must
    state. Read each case into one record of those inputs, and score the records (scoreModel). You end with a score
    per case, the rules that moved it and the words behind its inputs.
@@ -136,8 +137,8 @@ The guide says when each one helps.
 
 1. Call `guide` for its opening page, then read the topics it names before the work they are for. A step of the
    guide gives the `pre` command, for a terminal, then the operation in brackets, such as (mineProjectModel). Call
-   that operation with `api`. `api_reference` with its id gives its path, its body and what each field means. Where
-   a chat works differently, the guide says so under "In a web chat".
+   that operation with `api_read`, `api_write` or `api_delete`. `api_reference` with its id gives its tool, its path,
+   its body and what each field means. Where a chat works differently, the guide says so under "In a web chat".
 2. Send PRE the files the user attached, as they are. Try the first way, then the second:
    - `upload_files` with the attached files, where the chat can send files to PRE. If the tool is not there, or it
      answers that no file came, take the second way.
@@ -145,7 +146,8 @@ The guide says when each one helps.
 
    Then list the project's datasets.
 3. Before a file is stored, PRE drops direct identifiers (emails, names, phone numbers, addresses) and free text,
-   turns a case id into a token, and keeps an email's domain kind (work, free, none). Tell the user before they send.
+   turns a case id of emails or names into a token, and keeps an email's domain kind (work, free, none). Tell the
+   user before they send.
    `upload_files` asks before it drops anything: show the user what would go, and send again with the columns they
    want whole in `keep`. The link's page shows what was dropped, and keeps a column whole when the user ticks it and
    sends the file again. Each dataset's description says what changed.
@@ -154,7 +156,7 @@ The guide says when each one helps.
 5. Make a file in your own code only when `prepare` cannot: notes or other free text turned into inputs, since an
    upload drops free text. Send it with `upload_files` if the chat can; otherwise say once that the user must
    download it and upload it on the link's page, and why.
-6. Tables go as files: never put a table's rows into `api`, and never ask the user to paste a table into the chat.
+6. Tables go as files: never put a table's rows into `api_write`, and never ask the user to paste a table into the chat.
    One case or a few that the user describes in the chat can be scored directly (scoreModel with the values); leave
    out names and ids.
 7. Mining, calibration, scoring and other long work answer with a job. Call `wait` until the job ends: its `result`
