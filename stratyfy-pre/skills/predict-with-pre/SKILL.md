@@ -176,3 +176,6 @@ Answer as the guide's topic `answering` says. Lead with the point in one or two 
 user should do next. End with what the user asked for, in their words: how well the model ranks, the main rules in
 plain words, and the cases to act on, each with the rules that moved it. Show it as a table or an artifact in the
 chat. Plain words, no filler, no em dashes.
+
+Then offer to delete the datasets the user uploaded (deleteProjectDataset, with `api_delete`), and delete each
+on their word. Otherwise each goes 7 days after its last use. The models stay.
