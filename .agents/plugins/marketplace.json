@@ -1,0 +1,20 @@
+{
+  "name": "stratyfy",
+  "interface": {
+    "displayName": "Stratyfy"
+  },
+  "plugins": [
+    {
+      "name": "stratyfy-pre",
+      "source": {
+        "source": "local",
+        "path": "./stratyfy-pre"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Data & Analytics"
+    }
+  ]
+}
