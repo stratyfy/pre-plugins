@@ -162,6 +162,9 @@ The guide says when each one helps.
    out names and ids.
 7. Mining, calibration, scoring and other long work answer with a job. Call `wait` until the job ends: its `result`
    is the answer.
+8. When PRE has a bug, or lacks something the user needs, tell them, go on with their task if you can, and offer to
+   send it to Stratyfy with `feedback`. Draft the message, and send it only after they approve it. Offer once per
+   problem. A mistake in your own call is not a bug.
 
 ## Check before you trust, then answer
 
