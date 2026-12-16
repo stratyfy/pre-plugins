@@ -18,3 +18,7 @@ For now, only Stratyfy staff can sign in. To try PRE sooner, write to info@strat
 claude plugin marketplace add stratyfy/pre-plugins
 claude plugin install stratyfy-pre@stratyfy
 ```
+
+## License
+
+Apache-2.0. See `LICENSE`. The plugin holds a skill and the connector's address. PRE itself runs only on Stratyfy's servers.
