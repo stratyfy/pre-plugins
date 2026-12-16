@@ -10,7 +10,7 @@ convert, buy or default, and says why for each case. See its README for what it 
 3. Add **PRE by Stratyfy**.
 4. Open the plugin's page. Under **Connectors**, connect PRE and sign in.
 
-For now, only Stratyfy staff can sign in. To try PRE sooner, write to info@stratyfy.com.
+Anyone can sign up with an email address. PRE emails you a code to sign in.
 
 ## Add it in Claude Code
 
