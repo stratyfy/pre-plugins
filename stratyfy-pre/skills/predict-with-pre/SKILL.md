@@ -5,8 +5,8 @@ description: "Score each case (an account, trial, lead or order) with the probab
 
 # Predict with PRE
 
-Use the tools of the PRE connector. If they are not there, ask the user to connect PRE on this plugin's page, under
-Connectors, and sign in. Do not build a model of your own in the meantime.
+Use the tools of the PRE connector. If they are not there, ask the user to connect PRE on this plugin's page in their
+app and sign in. In Claude, that is under Connectors. Do not build a model of your own in the meantime.
 
 ## What PRE is
 

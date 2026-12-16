@@ -1,7 +1,7 @@
 {
   "name": "stratyfy-pre",
   "displayName": "PRE by Stratyfy",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Predict which accounts will cancel, which trials will convert or which leads will buy, from a table you upload. Every score comes with the rules that set it, in plain words.",
   "author": { "name": "Stratyfy", "url": "https://stratyfy.com" },
   "license": "Apache-2.0"
