@@ -62,7 +62,7 @@ name Probable, and the cases need not be in a table.
 | "Here are our leads with the reps' notes. Who do we call first?" | Many cases described in notes, emails or documents, to be judged alike | 4, after 1 or 3 |
 | "The model ranks these too high. We think seat use matters more." | The team wants to shape the model | 5 |
 | "Usage is blank for many accounts, and our new region doesn't log it at all." | Inputs missing for many cases, or for every case to score: Probable reasons about an unknown input instead of guessing it. Mining needs the input in the data it learns from; a rule the team states does not | any |
-| "Which fault explains these alerts?" | How causes produce effects, and the likely cause | 1 |
+| "Which fault explains these alerts?" | How causes produce effects, and the likely cause | 1 (`worked_examples`, example F) |
 
 SaaS comes first here: churn, trial conversion, lead scoring. Lending and fraud fit as well: which loans will
 default, which orders are fraud.
